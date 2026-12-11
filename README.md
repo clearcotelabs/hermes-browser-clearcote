@@ -8,6 +8,12 @@ sites see a normal Chrome instead of an automated one.
 Hermes keeps its own tools (navigate, click, type, snapshot, screenshot); this plugin only supplies
 the browser they drive, over a loopback CDP connection.
 
+## Requirements
+
+- Hermes Agent 0.23.6 or newer (tested on 1.0.2).
+- The `clearcote` Python package, 0.29 or newer: Hermes installs it with the plugin.
+- Linux, macOS or Windows. In Docker the browser runs without Chromium's sandbox (see below).
+
 ## Install
 
 ```bash
