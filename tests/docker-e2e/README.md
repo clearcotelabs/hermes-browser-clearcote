@@ -6,8 +6,8 @@ one `browser_exec` call that loads a page in a Clearcote browser started by the 
 
 ```bash
 cd hermes-browser-clearcote
-rm -rf dev/docker-e2e/plugin && mkdir dev/docker-e2e/plugin && git archive HEAD | tar -x -C dev/docker-e2e/plugin
-docker build -t cc-hermes-test:local dev/docker-e2e
+rm -rf tests/docker-e2e/plugin && mkdir tests/docker-e2e/plugin && git archive HEAD | tar -x -C tests/docker-e2e/plugin
+docker build -t cc-hermes-test:local tests/docker-e2e
 docker run --rm --user hermes --shm-size=1g cc-hermes-test:local
 docker rmi cc-hermes-test:local nousresearch/hermes-agent:latest && docker builder prune -af
 ```

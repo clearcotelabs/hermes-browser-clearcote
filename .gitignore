@@ -2,4 +2,4 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .venv/
-dev/docker-e2e/plugin/
+tests/docker-e2e/plugin/
