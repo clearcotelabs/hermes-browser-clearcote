@@ -1,0 +1,71 @@
+# Clearcote browser for Hermes Agent
+
+Run Hermes's built-in browser tools on [Clearcote](https://www.clearcotelabs.com): a stealth Chromium
+with fingerprint personas built into the engine. Each Hermes browser session gets its own local
+Clearcote browser with a fresh, consistent persona (canvas, WebGL, fonts, screen, timezone), so
+sites see a normal Chrome instead of an automated one.
+
+Hermes keeps its own tools (navigate, click, type, snapshot, screenshot); this plugin only supplies
+the browser they drive, over a loopback CDP connection.
+
+## Install
+
+```bash
+hermes plugins install clearcotelabs/hermes-browser-clearcote
+hermes plugins enable browser-clearcote
+```
+
+Then pick **Clearcote** under Browser Automation in `hermes tools`, or set it in `config.yaml`:
+
+```yaml
+browser:
+  cloud_provider: clearcote
+```
+
+The first session downloads the Clearcote browser for your OS (one time, about 150 MB), so it takes
+longer than the ones after it.
+
+## Settings
+
+All optional. Set them with `hermes tools`, `hermes plugins config browser-clearcote`, or in the
+profile's `.env`.
+
+| Setting | What it does |
+|---|---|
+| `CLEARCOTE_LICENSE_KEY` | Clearcote Pro licence key. Without it the free engine runs. |
+| `CLEARCOTE_PROXY` | Proxy URL for the browser, e.g. `http://user:pass@host:port` or `socks5://host:port`. Timezone, locale and geolocation then follow the proxy's exit IP. |
+| `CLEARCOTE_PLATFORM` | Persona OS: `windows`, `macos` or `linux`. |
+| `CLEARCOTE_HEADED` | `1` shows the browser window instead of running headless. |
+| `CLEARCOTE_PROFILE_DIR` | A persistent profile folder, so logins survive between sessions. One session at a time per folder. |
+
+## What this plugin does on your machine
+
+- **Starts a local browser process** for every Hermes browser session and stops it when Hermes
+  closes the session. The CDP port listens on 127.0.0.1 only.
+- **Chromium sandbox:** in Docker, as root, or on a Linux host with unprivileged user namespaces
+  switched off, the browser starts with `--no-sandbox`, as Hermes's own Chromium launcher does
+  there. Everywhere else the sandbox stays on.
+- **Network calls made by the Clearcote SDK**, not by the plugin itself:
+  - downloads the browser build from GitHub or clearcotelabs.com on first use and when a new build
+    ships;
+  - fetches a fingerprint persona from persona.clearcotelabs.com;
+  - with a Pro licence key, checks the key at lease.clearcotelabs.com;
+  - with a proxy, looks up the proxy's exit IP (icanhazip.com or api.ipify.org, through the proxy)
+    and resolves its location from an offline database.
+- **Credentials:** the licence key and proxy are read through Hermes's secret scope
+  (`get_secret`) and passed to the SDK in memory. The plugin stores nothing and removes them from
+  any error message it shows. No telemetry.
+
+The websites you visit see the browser's traffic from your IP, or from the proxy if you set one.
+
+## Development
+
+```bash
+pip install -e /path/to/hermes-agent pytest clearcote
+cd hermes-browser-clearcote && PYTHONPATH=. pytest -q
+hermes plugins validate . --install-deps
+```
+
+## License
+
+MIT
