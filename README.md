@@ -53,14 +53,16 @@ profile's `.env`.
   there. Everywhere else the sandbox stays on.
 - **Network calls made by the Clearcote SDK**, not by the plugin itself:
   - downloads the browser build from GitHub or clearcotelabs.com on first use and when a new build
-    ships;
-  - fetches a fingerprint persona from persona.clearcotelabs.com;
-  - with a Pro licence key, checks the key at lease.clearcotelabs.com;
-  - with a proxy, looks up the proxy's exit IP (icanhazip.com or api.ipify.org, through the proxy)
-    and resolves its location from an offline database.
+    ships, and checks its SHA-256 before running it;
+  - looks up the browser's public exit IP (api.ipify.org or icanhazip.com, through the proxy when
+    one is set) and matches timezone, language and location to it with an offline GeoIP database,
+    downloaded once (about 52 MB) from github.com/daijro/geoip-all-in-one;
+  - with a Pro licence key: checks the key at lease.clearcotelabs.com and fetches the signed
+    fingerprint persona from persona.clearcotelabs.com.
 - **Credentials:** the licence key and proxy are read through Hermes's secret scope
   (`get_secret`) and passed to the SDK in memory. The plugin stores nothing and removes them from
-  any error message it shows. No telemetry.
+  any error message it shows. The plugin sends no telemetry; the Pro licence check above includes
+  the SDK and browser version.
 
 The websites you visit see the browser's traffic from your IP, or from the proxy if you set one.
 
