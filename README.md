@@ -11,7 +11,7 @@ the browser they drive, over a loopback CDP connection.
 ## Requirements
 
 - Hermes Agent 0.23.6 or newer (tested on 1.0.2).
-- The `clearcote` Python package, 0.29 or newer: Hermes installs it with the plugin.
+- The `clearcote` Python package, 0.74 or newer: Hermes installs it with the plugin.
 - Linux, macOS or Windows. In Docker the browser runs without Chromium's sandbox (see below).
 
 ## Install
@@ -48,6 +48,12 @@ profile's `.env`.
 
 - **Starts a local browser process** for every Hermes browser session and stops it when Hermes
   closes the session. The CDP port listens on 127.0.0.1 only.
+- **The browser does not get Hermes's environment.** It starts with only the variables a browser
+  needs (system paths, home and temp folders, display, locale, fonts), so provider API keys and
+  other secrets in Hermes's environment never reach it.
+- **The licence key comes from this profile only.** Without `CLEARCOTE_LICENSE_KEY` in the
+  profile's settings the free engine runs; the SDK does not fall back to a key elsewhere on the
+  machine (another environment variable, `~/.clearcote/license.key`).
 - **Chromium sandbox:** in Docker, as root, or on a Linux host with unprivileged user namespaces
   switched off, the browser starts with `--no-sandbox`, as Hermes's own Chromium launcher does
   there. Everywhere else the sandbox stays on.

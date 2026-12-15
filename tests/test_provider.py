@@ -50,7 +50,8 @@ def test_free_session_lifecycle(sdk):
     assert provider.get_setup_schema()["env_vars"][0]["key"] == "CLEARCOTE_LICENSE_KEY"
 
     session = provider.create_session("task1")
-    assert sdk[0] == {"headless": True, "quiet": True, "server": sdk[0]["server"]}
+    assert sdk[0] == {"headless": True, "quiet": True, "inherit_env": False, "license_fallback": False,
+                      "server": sdk[0]["server"]}
     assert session["cdp_url"] == "ws://127.0.0.1:9001/devtools/browser/abc1"
     assert session["bb_session_id"].startswith("clearcote-")
     assert session["features"] == {"clearcote": True, "pro": False, "proxy": False}
@@ -74,6 +75,19 @@ def test_settings_reach_the_sdk(sdk, monkeypatch):
     assert opts["platform"] == "windows" and opts["headless"] is False
     assert opts["user_data_dir"] == "/tmp/cc-profile"
     assert session["features"] == {"clearcote": True, "pro": True, "proxy": True}
+
+
+def test_no_licence_in_the_profile_means_the_free_engine(sdk):
+    # No key from the profile: the SDK is told not to look for one elsewhere (environment, ~/.clearcote).
+    session = ClearcoteBrowserProvider().create_session("t")
+    assert "license_key" not in sdk[0] and sdk[0]["license_fallback"] is False
+    assert session["features"]["pro"] is False
+
+
+def test_the_browser_never_inherits_the_environment(sdk, monkeypatch):
+    monkeypatch.setenv("CLEARCOTE_PROXY", "http://user:pw1234@proxy.example:8080")
+    ClearcoteBrowserProvider().create_session("t")
+    assert sdk[0]["inherit_env"] is False
 
 
 def test_profile_scope_wins(sdk, monkeypatch):

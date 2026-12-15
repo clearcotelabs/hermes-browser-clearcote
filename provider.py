@@ -67,7 +67,16 @@ def _setting(name: str) -> str:
 
 def _launch_options() -> dict[str, Any]:
     """``clearcote.serve()`` options from the active profile's settings. Raises ValueError on a bad value."""
-    options: dict[str, Any] = {"headless": _setting("CLEARCOTE_HEADED").lower() not in _TRUE, "quiet": True}
+    options: dict[str, Any] = {
+        "headless": _setting("CLEARCOTE_HEADED").lower() not in _TRUE,
+        "quiet": True,
+        # The browser gets only the variables a browser needs (paths, home, temp, display, locale, fonts),
+        # never Hermes's provider credentials or anything else in its environment.
+        "inherit_env": False,
+        # Only the key this profile resolves counts: the SDK must not fall back to CLEARCOTE_LICENSE_KEY in
+        # the process environment, ~/.clearcote/license.key or an inherited run token.
+        "license_fallback": False,
+    }
 
     license_key = _setting("CLEARCOTE_LICENSE_KEY")
     if license_key:

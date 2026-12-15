@@ -1,5 +1,5 @@
 name: browser-clearcote
-version: "0.1.1"
+version: "0.1.2"
 description: "Run Hermes browser_exec on a local Clearcote browser: stealth Chromium with engine-level fingerprint personas. Free engine by default, Clearcote Pro with a licence key."
 author: Clearcote Labs
 license: MIT
@@ -14,4 +14,4 @@ optional_env:
   - CLEARCOTE_HEADED
   - CLEARCOTE_PROFILE_DIR
 python_dependencies:
-  - "clearcote>=0.29,<1"
+  - "clearcote>=0.74,<1"
