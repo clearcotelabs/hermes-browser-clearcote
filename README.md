@@ -1,6 +1,6 @@
 # Clearcote browser for Hermes Agent
 
-Run Hermes's built-in browser tools on [Clearcote](https://www.clearcotelabs.com): a stealth Chromium
+Run Hermes's built-in browser tools on [Clearcote](https://www.clearcotelabs.com/?utm_source=hermes-plugin&utm_medium=readme): a stealth Chromium
 with fingerprint personas built into the engine. Each Hermes browser session gets its own local
 Clearcote browser with a fresh, consistent persona (canvas, WebGL, fonts, screen, timezone), so
 sites see a normal Chrome instead of an automated one.
