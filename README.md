@@ -104,7 +104,7 @@ hermes plugins validate . --install-deps
 | [Profile Manager](https://github.com/clearcotelabs/clearcote-profile-manager) | Create, organize and launch browser profiles from a desktop app |
 | [Jet](https://github.com/clearcotelabs/clearcote-jet) | An agent that does a task on a website for you |
 | [Profiles](https://github.com/clearcotelabs/clearcote-profiles) | Ready-to-use device profiles from real machines |
-| [Tracker](https://github.com/clearcotelabs/clearcote-tracker) | Which websites work in a hosted Clearcote browser |
+| [Tracker](https://github.com/clearcotelabs/clearcote-tracker) | Which websites work in the Clearcote browser |
 
 [Website](https://www.clearcotelabs.com/?utm_source=hermes-plugin&utm_medium=readme&utm_content=more) · [Docs](https://www.clearcotelabs.com/docs?utm_source=hermes-plugin&utm_medium=readme&utm_content=more) · [Pricing](https://www.clearcotelabs.com/pricing?utm_source=hermes-plugin&utm_medium=readme&utm_content=more) · [Discord](https://discord.gg/WxvCjAnXZm)
 
