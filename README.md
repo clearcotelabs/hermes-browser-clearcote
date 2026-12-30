@@ -1,4 +1,18 @@
+<div align="center">
+
+<img src="docs/assets/readme-banner.png" alt="Clearcote for Hermes Agent: a stealth browser for your Hermes agent, next to Clyde the chameleon" width="100%" />
+
 # Clearcote browser for Hermes Agent
+
+**A stealth browser for your Hermes agent.**
+
+[![Hermes Agent](https://img.shields.io/badge/Hermes_Agent-0.23.6%2B-12b9ad?style=flat-square&labelColor=0d0f14&color=12b9ad)](#requirements)
+[![License](https://img.shields.io/badge/license-MIT-12b9ad?style=flat-square&labelColor=0d0f14&color=12b9ad)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-join-12b9ad?logo=discord&logoColor=white&style=flat-square&labelColor=0d0f14&color=12b9ad)](https://discord.gg/WxvCjAnXZm)
+
+[Website](https://www.clearcotelabs.com/?utm_source=hermes-plugin&utm_medium=readme&utm_content=hero-nav) · [Docs](https://www.clearcotelabs.com/docs?utm_source=hermes-plugin&utm_medium=readme&utm_content=hero-nav) · [Pricing](https://www.clearcotelabs.com/pricing?utm_source=hermes-plugin&utm_medium=readme&utm_content=hero-nav) · [Discord](https://discord.gg/WxvCjAnXZm)
+
+</div>
 
 Run Hermes's built-in browser tools on [Clearcote](https://www.clearcotelabs.com/?utm_source=hermes-plugin&utm_medium=readme): a stealth Chromium
 with fingerprint personas built into the engine. Each Hermes browser session gets its own local
@@ -79,6 +93,20 @@ pip install -e /path/to/hermes-agent pytest clearcote
 cd hermes-browser-clearcote && PYTHONPATH=. pytest -q
 hermes plugins validate . --install-deps
 ```
+
+## More from Clearcote
+
+<img src="docs/assets/clyde.svg" alt="Clyde, the Clearcote chameleon" width="120" align="right" />
+
+| | |
+|---|---|
+| [Clearcote Browser](https://github.com/clearcotelabs/clearcote-browser) | The browser itself, with SDKs for Python, Node.js and .NET |
+| [Profile Manager](https://github.com/clearcotelabs/clearcote-profile-manager) | Create, organize and launch browser profiles from a desktop app |
+| [Jet](https://github.com/clearcotelabs/clearcote-jet) | An agent that does a task on a website for you |
+| [Profiles](https://github.com/clearcotelabs/clearcote-profiles) | Ready-to-use device profiles from real machines |
+| [Tracker](https://github.com/clearcotelabs/clearcote-tracker) | Which websites work in a hosted Clearcote browser |
+
+[Website](https://www.clearcotelabs.com/?utm_source=hermes-plugin&utm_medium=readme&utm_content=more) · [Docs](https://www.clearcotelabs.com/docs?utm_source=hermes-plugin&utm_medium=readme&utm_content=more) · [Pricing](https://www.clearcotelabs.com/pricing?utm_source=hermes-plugin&utm_medium=readme&utm_content=more) · [Discord](https://discord.gg/WxvCjAnXZm)
 
 ## License
 
